@@ -1,0 +1,36 @@
+display_name: ESTARFM (Optimized CUDA)
+versions:
+  - cuda_v1 # Corresponds to estarfm_cuda_v1.py
+  - cpu
+inputs:
+  required:
+    F_t0: Path to Fine resolution image at time 0.
+    C_t0: Path to Coarse resolution image at time 0.
+    F_t2: Path to Fine resolution image at time 2.
+    C_t2: Path to Coarse resolution image at time 2.
+    C_t1: Path to Coarse resolution image at time 1 (prediction time).
+  optional:
+    mask_t0: Path to mask for time 0.
+    mask_t1: Path to mask for time 1 (prediction time).
+    mask_t2: Path to mask for time 2.
+    target: Path to Fine resolution truth image at time 1 (for validation).
+parameters:
+  window_size:
+    type: int
+    default: 51 # Uses STARFM window size internally
+    min: 3
+    max: 101
+    step: 2
+    description: Size of the search window (must be odd).
+  num_classes:
+    type: int
+    default: 5 # Uses STARFM num classes internally
+    min: 1
+    max: 20
+    description: Number of classes for similarity threshold calculation.
+  min_pixel:
+    type: int
+    default: 5
+    min: 1
+    max: 100
+    description: Minimum number of similar pixels required for main calculation.

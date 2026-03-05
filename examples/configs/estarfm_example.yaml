@@ -1,0 +1,33 @@
+# Example configuration file for running ESTARFM
+# examples/configs/estarfm_example.yaml
+
+algorithm: estarfm   # Algorithm key
+version: cuda_v1    # Implementation version
+
+# Input file paths
+paths:
+  F_t0: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041126/L.npy
+  C_t0: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041126/M.npy
+  F_t2: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041228/L.npy
+  C_t2: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041228/M.npy
+  C_t1: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041212/M.npy # Prediction time coarse
+  mask_t0: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041126/mask.npy
+  mask_t1: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041212/mask.npy # Prediction time mask
+  mask_t2: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041228/mask.npy
+  target: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041212/L.npy # Optional, for validation
+
+# Algorithm-specific parameters
+parameters:
+  window_size: 51
+  num_classes: 4
+  min_pixel: 5
+
+# Execution options
+options:
+  output_path: predictions/estarfm_lgc_pred.npy # Output filename
+  loader_type: numpy
+  saver_type: numpy
+  validate: true
+  verbose: true
+  # input_hook: null
+  # output_hook: null

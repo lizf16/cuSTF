@@ -1,0 +1,6 @@
+numpy
+numba>=0.57
+scikit-image
+sewar>=0.4.5
+PyQt6>=6.4
+PyYAML>=6.0 # Added for YAML parsing

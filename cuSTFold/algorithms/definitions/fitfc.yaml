@@ -1,0 +1,34 @@
+display_name: Fit-FC (Optimized CUDA)
+versions:
+  - cuda_v1 # Corresponds to fitfc_cuda_v1.py
+  - cpu
+inputs:
+  required:
+    F_tb: Path to Fine resolution image at base time (t1).
+    C_tb: Path to Coarse resolution image at base time (t1).
+    C_tp: Path to Coarse resolution image at prediction time (t2).
+  optional:
+    mask_ref: Path to mask for base time (t1).
+    mask_target: Path to mask for prediction time (t2).
+    target: Path to Fine resolution truth image at prediction time (t2) (for validation).
+parameters:
+  RM_win_size:
+    type: int
+    default: 3
+    min: 3
+    max: 21
+    step: 2
+    description: Regression model window size (coarse resolution, must be odd).
+  similar_win_size:
+    type: int
+    default: 51
+    min: 3
+    max: 101
+    step: 2
+    description: Similarity search window size (fine resolution, must be odd).
+  similar_num:
+    type: int
+    default: 20
+    min: 1
+    max: 500 # Adjust max as needed
+    description: Number of similar pixels (k) to find.

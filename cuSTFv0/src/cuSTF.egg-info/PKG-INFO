@@ -1,0 +1,17 @@
+Metadata-Version: 2.2
+Name: cuSTF
+Version: 0.1.0
+Summary: CUDA-accelerated STARFM implementation
+Author: Your Name
+Author-email: your.email@example.com
+Requires-Python: >=3.7
+Requires-Dist: numpy>=1.18
+Requires-Dist: pybind11>=2.6
+Dynamic: author
+Dynamic: author-email
+Dynamic: description
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+Python bindings for a C++/CUDA STARFM implementation using pybind11.

@@ -1,0 +1,31 @@
+# Example configuration file for running STARFM
+# examples/configs/starfm_example.yaml
+
+algorithm: starfm    # Algorithm key (matches definition filename)
+version: cuda_v1     # Implementation version (must be listed in starfm.yaml)
+
+# Input file paths (keys must match 'inputs' in starfm.yaml)
+paths:
+  F_t0: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041126/L.npy
+  C_t0: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041126/M.npy
+  C_t1: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041212/M.npy
+  mask_t0: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041126/mask.npy
+  mask_t1: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041212/mask.npy
+  target: C:/Users/Admin/Desktop/cuSTFold/test_data/npy/20041212/L.npy # Optional, for validation
+
+# Algorithm-specific parameters (keys must match 'parameters' in starfm.yaml)
+parameters:
+  window_size: 51
+  uncertainty_fine: 0.03
+  uncertainty_coarse: 0.03
+  num_classes: 5
+
+# Execution options
+options:
+  output_path: predictions/starfm_lgc_pred.npy # Full output path OR just filename (dir constructed)
+  loader_type: numpy    # 'numpy' or 'gdal'
+  saver_type: numpy      # 'numpy' or 'gdal'
+  validate: true        # Perform validation if target is provided
+  verbose: true         # Enable detailed logging
+  # input_hook: 'lambda x: x / 10000.0' # Example hook string
+  # output_hook: null # Example hook string

@@ -1,0 +1,14 @@
+display_name: STNLFFM (Placeholder)
+versions: []
+inputs:
+  required:
+    F_t0: Path to Fine resolution image at time 0.
+    C_t0: Path to Coarse resolution image at time 0.
+    C_t1: Path to Coarse resolution image at time 1 (prediction time).
+  optional:
+    mask_t0: Path to mask for time 0.
+    mask_t1: Path to mask for time 1.
+    target: Path to Fine resolution truth image at time 1.
+parameters:
+  similar_win_size: { type: int, default: 21, min: 3, step: 2, description: Similarity Window Size }
+  similar_num: { type: int, default: 20, min: 1, description: Number of Neighbors (k) }

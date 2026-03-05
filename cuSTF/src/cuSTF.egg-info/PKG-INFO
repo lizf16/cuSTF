@@ -1,0 +1,11 @@
+Metadata-Version: 2.2
+Name: cuSTF
+Version: 0.2.0
+Requires-Python: >=3.7
+Requires-Dist: numpy>=1.18
+Requires-Dist: pybind11>=2.6
+Dynamic: description
+Dynamic: requires-dist
+Dynamic: requires-python
+
+Python bindings for CUDA-accelerated STARFM and ESTARFM.

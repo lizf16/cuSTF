@@ -1,0 +1,16 @@
+display_name: SFSDAF (Placeholder)
+versions: []
+inputs:
+  required:
+    F_t1: Path to Fine resolution image at time 1.
+    C_t1: Path to Coarse resolution image at time 1.
+    C_tp: Path to Coarse resolution image at prediction time.
+  optional:
+    mask_t1: Path to mask for time 1.
+    mask_tp: Path to mask for prediction time.
+    target: Path to Fine resolution truth image at prediction time.
+parameters:
+  # Inherits STARFM params implicitly if using STARFM core
+  window_size: { type: int, default: 51, min: 3, step: 2, description: STARFM Window Size }
+  num_classes: { type: int, default: 5, min: 1, description: STARFM Num Classes }
+  # Add SFSDAF specific params if any

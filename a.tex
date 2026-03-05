@@ -1,0 +1,679 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% IEEE TPAMI Template - Mamba for Data Fusion
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[journal]{IEEEtran}
+
+% *** CITATION PACKAGES ***
+\usepackage[nocompress]{cite} % Handles citation ranges better
+
+% *** GRAPHICS RELATED PACKAGES ***
+\usepackage[pdftex]{graphicx} % Use pdftex driver
+\DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+
+% *** MATH PACKAGES ***
+\usepackage{amsmath}
+\usepackage{amssymb}
+\interdisplaylinepenalty=2500 % Allow page breaks in multiline equations
+
+% *** SPECIALIZED LIST PACKAGES ***
+% \usepackage{algorithmic} % Use algorithmicx instead for more flexibility
+
+% *** ALIGNMENT PACKAGES ***
+\usepackage{array}
+
+% *** SUBFIGURE PACKAGES ***
+\ifCLASSOPTIONcompsoc
+  \usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\else
+  \usepackage[caption=false,font=footnotesize]{subfig}
+\fi
+
+% *** FLOAT PACKAGES ***
+% \usepackage{fixltx2e} % Fixes some LaTeX2e bugs
+% \usepackage{stfloats} % Enables handling of double column floats at bottom
+
+% *** PDF, URL AND HYPERLINK PACKAGES ***
+\usepackage{url}
+\usepackage[hidelinks]{hyperref} % Make links clickable but not visually marked
+
+% *** TABLE PACKAGES ***
+\usepackage{booktabs} % For professional quality tables
+\usepackage{multirow} % For multi-row cells in tables
+
+% *** Other Packages ***
+\usepackage{xcolor} % For potential comments or highlighting
+
+% Correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+\begin{document}
+%
+% paper title
+\title{Mamba Models in Data Fusion: Research Progress and Future Directions}
+
+% author names and IEEE memberships
+% note positions of commas and nonbreaking spaces ( ~ ) LaTeX will not break
+% a structure at a ~ so this keeps an author's name from being broken across
+% two lines.
+% use \thanks{} to gain access to the first footnote area
+% a separate \thanks must be used for each paragraph as LaTeX2e's \thanks
+% was not built to handle multiple paragraphs
+%
+\author{Author~One,~\IEEEmembership{Member,~IEEE,}
+        Author~Two,~\IEEEmembership{Fellow,~OSA,}
+        and~Author~Three,~\IEEEmembership{Life~Fellow,~IEEE}% <-this % stops a space
+\thanks{Manuscript received Month DD, YYYY; revised Month DD, YYYY. (Corresponding author: Author One.)} % Replace with actual dates and author
+\thanks{Author One is with the Department of Computer Science, University of Example, Example City, EX 12345 USA (e-mail: author1@example.com).}% <-this % stops a space
+\thanks{Author Two was with Example Corp., Example Town, EX 67890 USA (e-mail: author2@example.com).}% <-this % stops a space
+\thanks{Author Three is with the Department of Electrical Engineering, Another University, Another City, AC 98765 USA (e-mail: author3@example.com).}}
+
+% note the % following the last \IEEEmembership and also \thanks -
+% these prevent an unwanted space from occurring between the last author name
+% and the end of the author line. i.e., if you had this:
+%
+% \author{....lastname \thanks{...} \thanks{...} }
+%                     ^------------^------------^----Do not want these spaces!
+%
+% a space would be appended to the last name and could cause unwanted side effects.
+% For instance, if supported by the citation package, it could result in "authorname [1]"
+% instead of "authorname[1]" just like an unprofessional reference normally appears.
+% The paper headers
+\markboth{Journal of Selected Topics in Applied Earth Observations and Remote Sensing,~Vol.~XX, No.~Y, Month~YYYY}% Replace Journal Name/Vol/Date
+{Author \MakeLowercase{\textit{et al.}}: Mamba Models in Data Fusion}
+% The only time the second header will appear is for the odd numbered pages
+% after the title page when using the twoside option.
+%
+% *** Note that you probably will NOT want to include the author's ***
+% *** name in the headers of peer review papers.                   ***
+% You can use \ifCLASSOPTIONpeerreview for conditional compilation here if
+% you desire.
+
+
+% If you want to put a publisher's ID mark on the page you can do it like
+% this:
+%\IEEEpubid{0000--0000/00\\$00.00~\copyright~YYYY IEEE}
+% Remember, if you use this you must call \IEEEpubidadjcol in the second
+% column for its text to clear the IEEEpubid mark.
+
+
+% use for special paper notices
+%\IEEEspecialpapernotice{(Invited Paper)}
+
+
+% make the title area
+\maketitle
+
+% As a general rule, do not put math, special symbols or citations
+% in the abstract or keywords.
+\begin{abstract}
+Effective data fusion techniques are increasingly crucial in artificial intelligence, enabling the integration of complementary information from diverse sources to enhance model performance across various tasks. However, fusing heterogeneous data presents significant challenges, including modality gaps, data synchronization issues, and feature representation alignment. While the Transformer architecture has achieved remarkable success, its quadratic computational complexity with sequence length hinders its application in fusion tasks involving long sequences. State Space Models (SSMs), particularly the recently proposed Mamba model, have emerged as a promising alternative. Mamba offers linear complexity and competitive performance in sequence modeling. Its selective state space mechanism allows it to adaptively focus on relevant information and filter noise based on input content, providing inherent advantages for data fusion tasks involving long sequences, such as sensor data and video processing. This paper provides a comprehensive review of the research progress of Mamba models in the field of data fusion. We analyze their applications and performance in various fusion tasks, including multi-modal image fusion and sensor data fusion. Building upon the current state-of-the-art, we propose 3-5 research directions poised for rapid initial results, complete with detailed experimental designs. Furthermore, drawing inspiration from the Mamba2 architecture and FreqFusion concepts, we conceptualize two novel Mamba2-based data fusion operators, presenting their algorithms and mathematical formulations. Finally, we conduct an extensive literature survey of recent Mamba research across diverse domains, categorizing major research directions and sub-directions, providing in-depth analysis and comparison to guide future research on Mamba for data fusion.
+\end{abstract}
+
+% Note that keywords are not normally used for peerreview papers.
+\begin{IEEEkeywords}
+Data Fusion, State Space Models (SSMs), Mamba, Mamba2, Deep Learning, Sequence Modeling, Multi-modal Learning, Image Fusion, Sensor Fusion.
+\end{IEEEkeywords}
+
+
+% For peer review papers, you can put extra information on the cover
+% page as needed:
+% \ifCLASSOPTIONpeerreview
+% \begin{center} \bfseries EDICS Category: 3-BBND \end{center}
+% \fi
+%
+% For peerreview papers, this IEEEtran command inserts a page break and
+% creates the second title. It will be ignored for other modes.
+\IEEEpeerreviewmaketitle
+
+
+\section{Introduction}
+\label{sec:introduction}
+% The very first letter is a 2 line initial drop letter followed
+% by the rest of the first word in caps.
+%
+% form to use if the first word consists of a single letter:
+% \IEEEPARstart{A}{demo} file is ....
+%
+% form to use if you need the single drop letter followed by
+% normal text (unknown if ever used by the IEEE):
+% \IEEEPARstart{A}{}demo file is ....
+%
+% Some journals put the first two words in caps:
+% \IEEEPARstart{T}{his demo} file is ....
+%
+% Here we have the typical use of a "T" for an initial drop letter
+% and "HIS" in caps to complete the first word.
+\IEEEPARstart{I}{n} the rapidly evolving landscape of artificial intelligence (AI), effective data fusion techniques have become paramount. By integrating complementary information from diverse sources, data fusion can significantly enhance the performance and robustness of AI models across a multitude of applications, ranging from autonomous driving and remote sensing to medical diagnosis and natural language understanding \cite{lahat2015multimodal, khaleghi2013multisensor}. However, the fusion of heterogeneous data sources often introduces substantial challenges. These include managing differences between modalities (e.g., text, image, audio, sensor readings), addressing data synchronization issues where samples are not perfectly aligned temporally, and aligning feature representations extracted from disparate sources \cite{baltruvsaitis2018multimodal}.
+
+In recent years, the Transformer architecture \cite{vaswani2017attention} has dominated sequence modeling tasks, achieving state-of-the-art results in natural language processing (NLP) \cite{devlin2018bert}, computer vision (CV) \cite{dosovitskiy2020image}, and beyond. Its self-attention mechanism provides powerful capabilities for capturing long-range dependencies. Nevertheless, the computational complexity of the standard Transformer scales quadratically ($O(L^2)$) with the input sequence length $L$. This quadratic scaling poses a significant bottleneck for tasks involving very long sequences, such as processing high-resolution images, long video streams, or extensive time-series data, limiting its applicability in many real-world data fusion scenarios.
+
+To overcome the limitations of Transformers, researchers have explored alternative architectures. Among these, State Space Models (SSMs) \cite{kalman1960new, gu2021combining} have re-emerged as a powerful class of sequence models. Particularly, the recently introduced Mamba model \cite{gu2023mamba} stands out as a highly promising alternative. Mamba achieves linear computational complexity ($O(L)$) while demonstrating performance comparable or superior to Transformers on various sequence modeling benchmarks \cite{gu2023mamba, mamba_huggingface}.
+
+The core innovation of Mamba lies in its selective state space (SSS) layer. This layer incorporates a selection mechanism that allows the model to adaptively modulate its internal state dynamics based on the current input content \cite{gu2023mamba}. This selectivity enables Mamba to effectively focus on relevant information within long sequences while filtering out noise or irrelevant parts. This characteristic grants Mamba a natural advantage in handling data fusion tasks involving long sequences, which are prevalent in domains like multi-sensor fusion \cite{liu2024fusionssm}, video analysis \cite{li2024videomamba}, and time-series forecasting with auxiliary data \cite{liu2024tsmamba}.
+
+Given Mamba's potential stemming from its linear complexity and strong sequence modeling capabilities, this paper aims to provide a comprehensive overview of its research progress within the data fusion domain. We delve into its applications and analyze its performance across different fusion tasks. The structure of the paper is as follows:
+\begin{itemize}
+    \item Section \ref{sec:mamba_fundamentals} introduces the fundamental principles of Mamba, including its SSM background, the selective mechanism, and hardware-aware optimizations.
+    \item Section \ref{sec:mamba_data_fusion_sota} reviews the current state-of-the-art of Mamba applications in data fusion, focusing on multi-modal image fusion, sensor data fusion, and time-series data fusion.
+    \item Section \ref{sec:research_directions} proposes 3-5 promising research directions leveraging Mamba for data fusion that are suitable for achieving rapid initial validation, outlining detailed experimental plans.
+    \item Section \ref{sec:fusion_operators} conceptualizes two novel data fusion operators based on the Mamba2 architecture \cite{tripathi2024mamba2} and insights from FreqFusion \cite{chen2024freqfusion}, providing algorithmic descriptions and mathematical formulations.
+    \item Section \ref{sec:broader_landscape} presents an extensive literature survey of recent Mamba research across various fields, categorizing major research themes and sub-themes to provide context for its broader impact.
+    \item Section \ref{sec:conclusion} concludes the paper, summarizing key findings and outlining future prospects for Mamba in data fusion.
+\end{itemize}
+This work aims to serve as a valuable reference for researchers interested in exploring and advancing the use of Mamba models for tackling complex data fusion challenges.
+
+\section{Mamba Model Fundamentals}
+\label{sec:mamba_fundamentals}
+
+\subsection{State Space Models (SSMs)}
+State Space Models (SSMs) are a class of mathematical models used to describe dynamical systems that evolve over time \cite{kalman1960new}. They represent a system using a set of internal state variables and equations that define how these states change and how they relate to observed outputs. A continuous-time linear time-invariant (LTI) SSM can be formulated as:
+\begin{align}
+    \frac{d h(t)}{dt} &= \mathbf{A} h(t) + \mathbf{B} x(t) \label{eq:ssm_cont_state} \\
+    y(t) &= \mathbf{C} h(t) + \mathbf{D} x(t) \label{eq:ssm_cont_output}
+\end{align}
+where $x(t) \in \mathbb{R}^{M}$ is the input signal, $h(t) \in \mathbb{R}^{N}$ is the latent state vector, $y(t) \in \mathbb{R}^{P}$ is the output signal, and $\mathbf{A} \in \mathbb{R}^{N \times N}$, $\mathbf{B} \in \mathbb{R}^{N \times M}$, $\mathbf{C} \in \mathbb{R}^{P \times N}$, $\mathbf{D} \in \mathbb{R}^{P \times M}$ are the state, input, output, and feedthrough matrices, respectively.
+
+In deep learning, SSMs are discretized for sequence modeling. A common discretization method (e.g., zero-order hold) transforms the continuous system into a discrete recurrence:
+\begin{align}
+    h_k &= \bar{\mathbf{A}} h_{k-1} + \bar{\mathbf{B}} x_k \label{eq:ssm_disc_state} \\
+    y_k &= \bar{\mathbf{C}} h_k + \bar{\mathbf{D}} x_k \label{eq:ssm_disc_output}
+\end{align}
+where $\bar{\mathbf{A}} = \exp(\Delta \mathbf{A})$, $\bar{\mathbf{B}} = (\exp(\Delta \mathbf{A}) - \mathbf{I})\mathbf{A}^{-1}\mathbf{B}$ (assuming $\mathbf{A}$ is invertible), $\bar{\mathbf{C}} = \mathbf{C}$, $\bar{\mathbf{D}} = \mathbf{D}$, and $\Delta$ is the sampling step size. These discrete SSMs share conceptual similarities with Recurrent Neural Networks (RNNs) in their sequential state updates and with Convolutional Neural Networks (CNNs) when viewed in their convolutional form (obtained by unrolling the recurrence) \cite{gu2021combining, gupta2022s4d}.
+
+\subsection{The Mamba Architecture}
+The Mamba model \cite{gu2023mamba} builds upon the foundation of structured SSMs (S4) \cite{gu2021s4}, which impose specific structures (e.g., diagonal plus low-rank) on the $\mathbf{A}$ matrix for efficient computation, particularly for long sequences. The key innovation of Mamba is the introduction of \textit{selectivity} into the SSM formulation.
+
+\subsubsection{Selective State Space (SSS) Layer}
+Traditional LTI SSMs use fixed $\mathbf{A}, \mathbf{B}, \mathbf{C}$ matrices for the entire sequence. Mamba makes these parameters \textit{input-dependent}, allowing the model to selectively emphasize or ignore parts of the input sequence based on its content. Specifically, the $\mathbf{B}$, $\mathbf{C}$ matrices and the discretization step size $\Delta$ become functions of the input $x_k$:
+\begin{align}
+    \mathbf{B}_k &= \text{Linear}_{\mathbf{B}}(x_k) \\
+    \mathbf{C}_k &= \text{Linear}_{\mathbf{C}}(x_k) \\
+    \Delta_k &= \text{softplus}(\text{Linear}_{\Delta}(x_k))
+\end{align}
+These input-dependent parameters are then used to compute the discretized matrices $\bar{\mathbf{A}}_k$ and $\bar{\mathbf{B}}_k$ for each time step $k$, typically using the zero-order hold or bilinear transform. The state update then becomes time-varying:
+\begin{equation}
+    h_k = \bar{\mathbf{A}}_k h_{k-1} + \bar{\mathbf{B}}_k x_k
+\end{equation}
+And the output is computed as:
+\begin{equation}
+    y_k = \mathbf{C}_k h_k
+\end{equation}
+(Mamba typically omits the $\mathbf{D}$ term or incorporates it via a residual connection). This selective mechanism allows Mamba to dynamically adjust its focus, mimicking the context-dependent behavior of attention mechanisms but with linear complexity \cite{gu2023mamba, mamba_explained}.
+
+\subsubsection{Hardware-Aware Implementation}
+A crucial aspect of Mamba's success is its hardware-aware design. While the selective mechanism makes the SSM time-varying and thus not directly amenable to the fast parallel convolution mode used by S4, Mamba employs optimized parallel scan algorithms \cite{blelloch1990prefix}. These algorithms, combined with kernel fusion techniques that merge multiple operations (like discretization, state update, and multiplication by $\mathbf{C}$) into a single GPU kernel, significantly reduce memory I/O overhead and accelerate computation on modern hardware like GPUs \cite{gu2023mamba}. This allows Mamba to efficiently process very long sequences in its recurrent mode while maintaining high parallelism.
+
+\subsection{Mamba2 Enhancements}
+Mamba2 \cite{tripathi2024mamba2} represents a further evolution of the Mamba architecture. It introduces the State Space Duality (SSD) framework, which provides a theoretical connection between SSMs and attention mechanisms \cite{tripathi2024mamba2, mamba2_princeton}. Based on SSD, Mamba2 proposes modifications to the architecture, such as simplifying the selective gating mechanism and improving parameterization. These changes lead to significantly faster training speeds (reportedly 2-8x faster than Mamba) and improved performance on various benchmarks, while retaining the linear complexity and selective properties of the original Mamba \cite{mamba2_gradientflow, mamba2_huggingface}.
+
+\section{Mamba in Data Fusion: State of the Art}
+\label{sec:mamba_data_fusion_sota}
+Leveraging its efficiency and selective modeling capabilities, Mamba has started to gain traction in the data fusion domain. This section reviews current research applying Mamba to various fusion tasks.
+
+\subsection{Multi-modal Image Fusion}
+Multi-modal image fusion aims to combine information from images captured by different sensors (e.g., infrared and visible, medical imaging modalities) to produce a single image that is more informative than any of the individual inputs. Mamba's ability to model long-range dependencies efficiently makes it suitable for capturing spatial context across image patches.
+
+Several recent works explore Mamba for image fusion:
+\begin{itemize}
+    \item \textbf{DiMSUM} \cite{zhu2024dimsum, zhu2024dimsum_arxiv}: Designed for diffusion models, DiMSUM integrates wavelet transforms with Mamba. It processes spatial and frequency information separately using Mamba blocks and fuses them via cross-attention, enhancing local structure awareness and capturing long-range frequency relationships, showing the potential of combining Mamba with frequency-domain analysis for image tasks.
+    \item \textbf{Fusion-Mamba} \cite{wan2024fusionmamba, wan2024fusionmamba_arxiv}: Tackles cross-modality object detection by proposing a Fusion-Mamba Block (FMB). FMB maps features from different modalities into a shared latent state space for interaction, reducing modality gaps. It uses State Space Channel Swapping (SSCS) for shallow fusion and Dual State Space Fusion (DSSF) for deep fusion within the latent space.
+    \item \textbf{Sigma} \cite{wan2024sigma}: A siamese Mamba network for multi-modal semantic segmentation (RGB-Thermal, RGB-Depth). It employs twin encoders for modality-specific feature extraction and introduces Mamba-based fusion blocks (Cross Mamba Block - CroMB, Concat Mamba Block - ConMB) to selectively integrate key information from each modality.
+    \item \textbf{MambaSOD} \cite{wang2024mambasod, wang2024mambasod_arxiv1, wang2024mambasod_arxiv2}: Focuses on RGB-D salient object detection. It uses dual Mamba-driven backbones to extract features from RGB and depth channels with linear complexity and proposes a cross-modal fusion Mamba module to leverage complementary information effectively.
+    \item \textbf{ReMamber} \cite{zhou2024remamber}: Addresses Referring Image Segmentation (RIS) by combining Mamba's efficiency with a multi-modal Mamba Twister block. This block explicitly models image-text interactions using unique channel and spatial twisting mechanisms to fuse textual and visual features.
+    \item \textbf{COMO} \cite{zhang2024como}: A framework for multi-modal object detection utilizing cross-Mamba interaction to compute states serially across modalities, enhancing efficiency. It also incorporates an offset-guided fusion mechanism to handle spatial misalignment between modalities.
+    \item \textbf{MambaReID} \cite{yang2024mambareid}: Introduces a VMamba-based fusion framework for multi-modal object re-identification (ReID). It leverages components like TSV, DM, and CVF to fuse advantages from different modalities, aiming for improved accuracy and efficiency.
+    \item \textbf{MSFMamba} \cite{cai2024msfmamba, cai2024msfmamba_arxiv1, cai2024msfmamba_github}: A multi-scale feature fusion state space model for classifying multi-source remote sensing images (e.g., HSI and LiDAR/SAR). It uses specialized Mamba components (MSpa-Mamba, Spe-Mamba, Fus-Mamba) for spatial, spectral, and cross-modal feature modeling and fusion.
+    \item \textbf{Tmamba} \cite{zhu2024tmamba, zhu2024tmamba_aimodels, zhu2024tmamba_semantics}: A dual-branch network combining a linear Transformer and Mamba for image fusion tasks like infrared-visible and medical image fusion. It proposes a T-M interaction structure and cross-modal attention for effective fusion.
+    \item \textbf{FusionMamba} \cite{liu2024fusionmamba}: A dynamic feature enhancement framework for multi-modal image fusion. It integrates dynamic convolution and channel attention into the Vision Mamba model to enhance local feature representation while retaining global modeling capabilities.
+    \item \textbf{MambaDFuse} \cite{wu2024mambadfuse}: Proposes a dual-phase Mamba-based model for multi-modality image fusion, likely involving separate feature extraction and fusion stages leveraging Mamba blocks.
+\end{itemize}
+These studies highlight diverse strategies for incorporating Mamba into image fusion pipelines, often replacing or complementing CNN and Transformer components to leverage Mamba's efficiency and long-range modeling. A common theme is designing specific Mamba-based modules for cross-modal interaction and feature integration.
+
+\subsection{Sensor Data Fusion}
+Fusing data from multiple sensors (e.g., IMUs, GPS, cameras, LiDAR, physiological sensors) is crucial in robotics, autonomous systems, healthcare, and IoT. Mamba's sequential nature and efficiency are well-suited for processing time-series sensor data.
+
+Research in this area includes:
+\begin{itemize}
+    \item \textbf{Coupled Mamba} \cite{wang2024coupled, wang2024coupled_neurips, wang2024coupled_github, wang2024coupled_openreview1, wang2024coupled_openreview2}: Proposes a method for multi-modal fusion (demonstrated on affective computing tasks) by coupling the state chains of SSMs across different modalities. It introduces an inter-modal hidden state transition scheme where the current state depends on its own chain's previous state and the neighboring chains' previous states, directly addressing multi-modal fusion within the SSM framework.
+    \item \textbf{MSFMamba} \cite{cai2024msfmamba}: While primarily for remote sensing image classification, its fusion of HSI and LiDAR/SAR data can be viewed as a form of multi-sensor fusion, demonstrating Mamba's utility in integrating data from disparate sensor types.
+    \item \textbf{Adaptive State-Space Mamba} \cite{zhang2025adaptive, zhang2025adaptive_arxiv}: Focuses on real-time sensor data anomaly detection, suggesting Mamba's applicability in processing and analyzing streams of sensor data, a prerequisite for many fusion tasks.
+\end{itemize}
+Compared to image fusion, the application of Mamba to general sensor data fusion is still in its nascent stages. Early work focuses on coupling state dynamics or tailoring Mamba for specific sensor combinations, particularly in remote sensing and time-synchronized multi-modal scenarios.
+
+\subsection{Time Series Data Fusion}
+Fusing multiple time series, potentially with auxiliary static or dynamic data, is common in finance, econometrics, healthcare, and industrial process monitoring. While direct studies on fusing *multiple distinct time series* using Mamba were less prominent in the initial search results, Mamba's strong performance in univariate and multivariate time series forecasting \cite{liu2024tsmamba, wu2024timemachine, wu2024timemachine_arxiv, zhang2024fmamba, yi2024ismamba, yi2024ismamba_arxiv, liu2024mamba_foundation_tsf, liu2024mamba_foundation_tsf_arxiv1, liu2024mamba_foundation_tsf_arxiv2, zhu2025mamba_tsf_uncertainty, zhu2025mamba_tsf_uncertainty_arxiv, ma2024sequential_robust_mamba, ma2024sequential_robust_mamba_openreview, zhang2024umambatsf, chen2025attentionmamba} and anomaly detection \cite{ma2025maat, ma2025maat_arxiv, zhang2025adaptive, zhang2025adaptive_pdf, zhang2025adaptive_arxiv} suggests its potential.
+
+Furthermore, works like:
+\begin{itemize}
+    \item \textbf{MambaVL} \cite{dong2024mambavl_github, dong2024mambavl, dong2024mambavl_arxiv1, dong2024mambavl_arxiv2}: Fuses visual (frame sequences) and language data for video-language modeling using shared state transition matrices, providing a successful example of fusing sequential data from different modalities using Mamba.
+    \item \textbf{Coupled Mamba} \cite{wang2024coupled}: Its approach of coupling state dynamics could potentially be adapted to fuse multiple related time series by treating each series as a separate modality.
+\end{itemize}
+These related applications indicate that adapting Mamba for fusing multiple time series, potentially by designing appropriate state coupling mechanisms or multi-input Mamba blocks, is a viable and underexplored area.
+
+Overall, Mamba's application in data fusion is a rapidly growing field, particularly prominent in multi-modal image fusion. Its potential in sensor and time-series fusion is significant but less explored currently.
+
+\section{Promising Short-Term Research Directions}
+\label{sec:research_directions}
+Based on the current landscape, several research directions using Mamba for data fusion appear promising for achieving significant initial results relatively quickly.
+
+\subsection{Mamba for Infrared and Visible Image Fusion}
+\begin{itemize}
+    \item \textbf{Research Question \& Hypothesis:} Can Mamba effectively fuse infrared (IR) and visible (VIS) images, preserving thermal information from IR while enhancing texture details from VIS? We hypothesize that Mamba's long-range dependency modeling and efficiency will lead to superior performance compared to traditional methods and CNN/Transformer-based approaches in IR-VIS fusion.
+    \item \textbf{Experimental Plan:}
+        \begin{itemize}
+            \item \textit{Datasets:} Utilize standard public datasets like MSRS \cite{wan2024fusionmamba} or FLIR \cite{wan2024fusionmamba} containing paired IR and VIS images.
+            \item \textit{Methodology:} Design a Mamba-based fusion network. This could involve parallel Vision Mamba (ViM) \cite{zhu2024vim, zhu2024vim_arxiv} encoders for IR and VIS streams. Features from the encoders can be fused using various strategies: simple concatenation followed by Mamba/CNN layers, attention-based fusion, or a dedicated Mamba fusion block inspired by works like Fusion-Mamba \cite{wan2024fusionmamba} or MambaSOD \cite{wang2024mambasod}. A decoder reconstructs the fused image.
+            \item \textit{Evaluation Metrics:} Employ standard image fusion metrics like Peak Signal-to-Noise Ratio (PSNR), Structural Similarity Index Measure (SSIM), Entropy (EN), Standard Deviation (SD), Spatial Frequency (SF), and potentially metrics evaluating preservation of complementary information.
+            \item \textit{Baselines:} Compare against traditional methods (e.g., wavelet-based), CNN-based methods (e.g., DenseFuse \cite{li2018densefuse}), and Transformer-based methods (e.g., SwinFusion \cite{ma2022swinfusion}, ICAFusion \cite{wan2024fusionmamba}).
+            \item \textit{Compute Resources:} Estimated requirement: 1-2 GPUs (e.g., NVIDIA RTX 3090/A100, >=24GB VRAM). Estimated training time: 1-2 weeks.
+        \end{itemize}
+\end{itemize}
+
+\subsection{Impact of Mamba's Selection Mechanism Variants on Fusion}
+\begin{itemize}
+    \item \textbf{Research Question \& Hypothesis:} How do different designs of Mamba's core selection mechanism affect data fusion performance? We hypothesize that tailoring the gating functions, state update rules, or parameterization within the selective SSM layer can significantly enhance Mamba's effectiveness for specific data fusion tasks.
+    \item \textbf{Experimental Plan:}
+        \begin{itemize}
+            \item \textit{Datasets:} Select a multi-modal dataset suitable for evaluating fusion performance, e.g., CMU-MOSEI \cite{zadeh2018multimodal} (audio-visual-text sentiment analysis) or an RGB-Thermal dataset for segmentation/detection.
+            \item \textit{Methodology:} Implement a baseline Mamba-based fusion model (e.g., using early, late, or intermediate fusion). Modify the selective SSM component:
+                \begin{itemize}
+                    \item Vary the activation functions for gating (e.g., SiLU vs. GeLU, Sigmoid).
+                    \item Experiment with different ways to make parameters input-dependent (e.g., different projection layers, using attention scores to modulate parameters).
+                    \item Explore alternative discretization methods influenced by the input.
+                    \item Investigate insights from theoretical studies on selective SSMs \cite{neyshabur2024theoretical_sssm}.
+                \end{itemize}
+            \item \textit{Evaluation Metrics:} Use task-specific metrics (e.g., F1/Accuracy for CMU-MOSEI; mIoU for segmentation; PSNR/SSIM for image fusion). Analyze sensitivity to mechanism changes.
+            \item \textit{Baselines:} Compare modified Mamba variants against the original Mamba fusion baseline, non-selective SSMs (e.g., S4-based fusion), and Transformer-based fusion models.
+            \item \textit{Compute Resources:} Estimated requirement: 1-2 GPUs (>=24GB VRAM). Estimated training time: ~1 week per major variant.
+        \end{itemize}
+\end{itemize}
+
+\subsection{Handling Asynchronous Data Fusion with Mamba}
+\begin{itemize}
+    \item \textbf{Research Question \& Hypothesis:} Can Mamba be adapted to effectively handle asynchronous data streams from different modalities or sensors, a common real-world challenge? We hypothesize that incorporating timestamp-aware mechanisms into Mamba's architecture can improve fusion performance and robustness to temporal misalignment.
+    \item \textbf{Experimental Plan:}
+        \begin{itemize}
+            \item \textit{Datasets:} Use datasets with inherent asynchrony, like nuScenes \cite{caesar2020nuscenes} (multiple sensors with varying frequencies), or create synthetic asynchronous multi-modal datasets by introducing controlled delays.
+            \item \textit{Methodology:} Design a Mamba-based fusion model that explicitly incorporates time information.
+                \begin{itemize}
+                    \item Augment input features with relative or absolute timestamps.
+                    \item Modify the Mamba state update or selection mechanism to be time-aware. For instance, use time differences to modulate the influence of past states or inputs from different modalities (e.g., decaying influence based on temporal gap).
+                    \item Explore time-aware attention mechanisms operating on Mamba's outputs before final fusion.
+                    \item Consider interpolation or imputation strategies guided by Mamba's sequential modeling before fusion.
+                \end{itemize}
+            \item \textit{Evaluation Metrics:} Use task-specific metrics (e.g., detection/tracking metrics for nuScenes). For synthetic data, measure performance degradation as asynchrony increases and the proposed method's resilience.
+            \item \textit{Baselines:} Compare the time-aware Mamba against a standard Mamba fusion model (ignoring timestamps or using simple nearest-neighbor alignment), traditional methods for asynchronous fusion (e.g., Kalman filters), and potentially time-aware Transformer models.
+            \item \textit{Compute Resources:} Estimated requirement: 1-2 GPUs (>=24GB VRAM). Estimated training time: 1-2 weeks, depending on dataset complexity.
+        \end{itemize}
+\end{itemize}
+
+These directions leverage Mamba's core strengths while addressing specific, practical challenges in data fusion, offering clear paths for investigation and potential for impactful results.
+
+\section{Novel Data Fusion Operators with Mamba2 and FreqFusion}
+\label{sec:fusion_operators}
+Building upon the advancements in Mamba2 \cite{tripathi2024mamba2} and inspired by techniques like FreqFusion \cite{chen2024freqfusion, chen2024freqfusion_github, chen2024freqfusion_rg1, chen2024freqfusion_arxiv, chen2024freqfusion_semantic}, which leverages frequency domain information for image fusion, we propose two novel data fusion operators.
+
+\subsection{Frequency-Modulated Mamba2 Fusion (FM2-Fusion)}
+This operator integrates frequency analysis into the Mamba2 state dynamics for enhanced multi-modal fusion.
+
+\subsubsection{Algorithm Description}
+\begin{enumerate}
+    \item \textbf{Modal Feature Extraction:} For each input modality $m$, extract features $f^{(m)}$ using a modality-specific encoder (e.g., CNN for images, Embeddings+Linear for text). Let the sequence representation be $x^{(m)} = (x_1^{(m)}, \dots, x_L^{(m)})$.
+    \item \textbf{Frequency Analysis:} Perform frequency analysis on relevant feature representations. For images, this could be a 2D DFT or DWT on $f^{(m)}$. For time series, a 1D DFT/DWT on $x^{(m)}$ or segments thereof. Obtain frequency characteristics $F^{(m)}(\omega)$.
+    \item \textbf{Frequency-Guided State Modulation:} Use the frequency information $F^{(m)}(\omega)$ to modulate the parameters of the Mamba2 SSM for that modality. Mamba2's parameters (e.g., $\mathbf{A}, \mathbf{B}, \mathbf{C}, \Delta$) are typically functions of the input. We extend this:
+        \begin{equation}
+            (\mathbf{B}_k^{(m)}, \mathbf{C}_k^{(m)}, \Delta_k^{(m)}) = \mathcal{G}(x_k^{(m)}, F^{(m)}(\omega))
+        \end{equation}
+        where $\mathcal{G}$ is a learnable function (e.g., MLP or linear layers) that maps the current input and its frequency profile to the SSM parameters. The core state matrix $\mathbf{A}$ (often structured and fixed or slowly varying in SSMs) could also be subtly modulated if beneficial.
+    \item \textbf{Selective Mamba2 Processing:} Process each sequence $x^{(m)}$ using its frequency-modulated Mamba2 layer:
+        \begin{align}
+            (\bar{\mathbf{A}}_k^{(m)}, \bar{\mathbf{B}}_k^{(m)}) &= \text{Discretize}(\mathbf{A}^{(m)}, \mathbf{B}_k^{(m)}, \Delta_k^{(m)}) \\
+            h_k^{(m)} &= \bar{\mathbf{A}}_k^{(m)} h_{k-1}^{(m)} + \bar{\mathbf{B}}_k^{(m)} x_k^{(m)} \\
+            y_k^{(m)} &= \mathbf{C}_k^{(m)} h_k^{(m)}
+        \end{align}
+        This allows the state dynamics to adapt based on both local content ($x_k^{(m)}$) and global frequency characteristics ($F^{(m)}(\omega)$).
+    \item \textbf{Cross-Modal Fusion:} Fuse the outputs $y^{(m)}$ from different modalities. Options include simple concatenation followed by a linear layer or another Mamba2 layer, cross-attention, or more sophisticated fusion modules.
+    \item \textbf{Task-Specific Decoder:} Pass the fused representation through a decoder to obtain the final output (e.g., classification, segmentation map).
+\end{enumerate}
+
+\subsubsection{Mathematical Formulation Snippets}
+Let $F^{(m)}_\text{low}, F^{(m)}_\text{high}$ represent low and high frequency components derived from $F^{(m)}(\omega)$. A possible modulation function $\mathcal{G}$ could involve:
+\begin{equation}
+    \mathbf{B}_k^{(m)} = \sigma(\text{Linear}_{\mathbf{B}}(x_k^{(m)}) + \text{MLP}_{\mathbf{B}}(F^{(m)}_\text{low}, F^{(m)}_\text{high}))
+\end{equation}
+where $\sigma$ is an activation function. Similar forms can apply to $\mathbf{C}_k^{(m)}$ and $\Delta_k^{(m)}$. The state update remains:
+\begin{equation}
+    h_k^{(m)} = \exp(\Delta_k^{(m)} \mathbf{A}^{(m)}) h_{k-1}^{(m)} + \Delta_k^{(m)} \mathbf{B}_k^{(m)} x_k^{(m)} \quad (\text{simplified Euler approx.})
+\end{equation}
+(Using the specific discretization of Mamba/Mamba2). The output is $y_k^{(m)} = \mathbf{C}_k^{(m)} h_k^{(m)}$.
+
+\subsection{FreqFusion-Enhanced Mamba2 Sequencing (FF-M2S)}
+This operator first uses FreqFusion principles to fuse features and then leverages Mamba2's sequence modeling power on the fused representation.
+
+\subsubsection{Algorithm Description}
+\begin{enumerate}
+    \item \textbf{Modal Feature Extraction:} Extract features $f^{(m)}$ for each modality $m$ as before.
+    \item \textbf{FreqFusion Feature Integration:} Apply the core FreqFusion methodology \cite{chen2024freqfusion} to the extracted features $\{f^{(m)}\}$. This typically involves:
+        \begin{itemize}
+            \item Generating Adaptive Low-Pass Filters (ALPFs) based on input features to capture consistent structures.
+            \item Generating spatial offsets to align features.
+            \item Generating Adaptive High-Pass Filters (AHPFs) to enhance details/boundaries.
+            \item Combining filtered/aligned features to produce a fused feature map $f_\text{fused}$.
+        \end{itemize}
+        The exact FreqFusion steps might need adaptation depending on whether the features $f^{(m)}$ are image-like or sequence-like.
+    \item \textbf{Sequence Construction:} Convert the fused feature representation $f_\text{fused}$ into a 1D sequence $S = (s_1, s_2, \dots, s_L)$. For image features, this involves flattening (e.g., raster scan). For already sequential features, this might involve concatenation or interleaving.
+    \item \textbf{Mamba2 Sequence Modeling:} Process the fused sequence $S$ using a standard Mamba2 model:
+        \begin{align}
+            (\mathbf{B}_k, \mathbf{C}_k, \Delta_k) &= \mathcal{G}_\text{std}(s_k) \quad (\text{Standard Mamba2 parameter generation}) \\
+            (\bar{\mathbf{A}}_k, \bar{\mathbf{B}}_k) &= \text{Discretize}(\mathbf{A}, \mathbf{B}_k, \Delta_k) \\
+            h_k &= \bar{\mathbf{A}}_k h_{k-1} + \bar{\mathbf{B}}_k s_k \\
+            y_k &= \mathbf{C}_k h_k
+        \end{align}
+        Mamba2 captures long-range dependencies and complex patterns within the pre-fused feature sequence.
+    \item \textbf{Task-Specific Decoder:} Use the Mamba2 output sequence $Y = (y_1, \dots, y_L)$ as input to a task-specific decoder.
+\end{enumerate}
+
+\subsubsection{Mathematical Formulation Snippets}
+The FreqFusion process itself involves complex operations detailed in \cite{chen2024freqfusion}. Let its output be $f_\text{fused} = \text{FreqFusion}(f^{(1)}, \dots, f^{(M)})$.
+The sequence conversion is $S = \text{Flatten}(f_\text{fused})$ or similar.
+The Mamba2 processing follows equations \eqref{eq:ssm_disc_state} and \eqref{eq:ssm_disc_output} but with input-dependent parameters derived solely from the fused sequence $S$:
+\begin{align}
+    h_k &= \bar{\mathbf{A}}_k h_{k-1} + \bar{\mathbf{B}}_k s_k \\
+    y_k &= \mathbf{C}_k h_k
+\end{align}
+where $\bar{\mathbf{A}}_k, \bar{\mathbf{B}}_k, \mathbf{C}_k$ are derived from $s_k$ using Mamba2's standard selective mechanism.
+
+These two proposed operators represent different philosophies: FM2-Fusion integrates frequency awareness directly into the state dynamics during parallel modal processing, while FF-M2S leverages frequency-based fusion first and then applies powerful sequence modeling to the result. Both leverage Mamba2's efficiency and offer potential improvements for specific data fusion challenges.
+
+\section{Broader Landscape of Mamba Research}
+\label{sec:broader_landscape}
+Since its introduction, the Mamba architecture has spurred a significant amount of research across numerous domains, highlighting its versatility and potential as a fundamental building block for deep learning models. This section provides a categorized overview of major research directions and sub-directions, based on an extensive literature survey (references point to representative or survey works).
+
+\subsection{Mamba Model Structure and Theory}
+Research in this area focuses on understanding, improving, and extending the core Mamba architecture. Key sub-directions include:
+\begin{itemize}
+    \item \textit{Selection Mechanism Optimization} \cite{neyshabur2024theoretical_sssm, fu2024hidden_attention}: Enhancing the effectiveness and efficiency of the selective gating.
+    \item \textit{State Space Model Variants} \cite{gupta2022s4d, ma2024deep_ssm_review, ma2024deep_ssm_review_arxiv}: Exploring alternative SSM parameterizations, structures, and discretization methods.
+    \item \textit{Parallelization and Hardware Optimization} \cite{tripathi2024mamba2, mamba2_princeton}: Developing faster algorithms and implementations for training and inference on parallel hardware.
+    \item \textit{Long Sequence Modeling Capabilities} \cite{gu2023mamba}: Pushing the boundaries of sequence length that Mamba can effectively model.
+    \item \textit{Hybrid Architectures} \cite{zhu2024tmamba, ma2025hybrid_mamba_transformer, liu2025matir, ren2024maskmamba}: Combining Mamba with CNNs, Transformers, or other architectures to leverage complementary strengths.
+    \item \textit{Efficiency Improvements} \cite{tripathi2024mamba2, wang2024famba_v, zheng2024mamba_speedup}: Reducing parameter count, computational cost (FLOPs), and memory footprint (e.g., through quantization, pruning).
+    \item \textit{Multi-Dimensional Data Processing} \cite{liu2024vim, liu2024mamband}: Adapting or extending Mamba, originally designed for 1D sequences, to handle 2D (images), 3D (videos, volumes), or higher-dimensional data.
+    \item \textit{Interpretability and Explainability} \cite{pope2024mambalrp, wu2024attention_exploration, kaddour2025latim}: Developing methods to understand how Mamba makes predictions and what features it focuses on.
+    \item \textit{Stability and Training Techniques} \cite{poli2024stabilizing_mamba, gupta2024empirical_mamba_lm}: Addressing potential training instabilities and developing robust training methodologies.
+    \item \textit{Theoretical Analysis} \cite{tripathi2024mamba2, neyshabur2024theoretical_sssm, liang2024layers_to_states, wang2024learning_memory_ssm}: Investigating the theoretical properties, expressive power, and generalization capabilities of Mamba and related SSMs.
+\end{itemize}
+This foundational research continuously refines Mamba and expands its applicability.
+
+\subsection{Mamba in Natural Language Processing (NLP)}
+Mamba has shown strong potential as an alternative to Transformers in various NLP tasks. Sub-directions include:
+\begin{itemize}
+    \item \textit{Language Modeling} \cite{gu2023mamba, gupta2024empirical_mamba_lm, sun2024falcon_mamba, penedo2024mambabyte}: Building large language models (LLMs) based on Mamba.
+    \item \textit{Machine Translation} \cite{pmlr-v235-hossain24a}: Applying Mamba to sequence-to-sequence translation tasks.
+    \item \textit{Text Classification} \cite{mamba_wikipedia, mamba_survey_promptlayer}: Using Mamba for tasks like sentiment analysis and topic classification.
+    \item \textit{Text Generation} \cite{mamba_wikipedia, li2024crafting_narrative, li2024crafting_narrative_arxiv}: Employing Mamba for creative text generation (stories, code).
+    \item \textit{Question Answering} \cite{mamba_wikipedia, mamba_survey_promptlayer}: Building Mamba-based QA systems.
+    \item \textit{Document Summarization} \cite{mamba_wikipedia, li2025ssm_summarization}: Using Mamba for extractive or abstractive summarization.
+    \item \textit{Named Entity Recognition (NER)} \cite{yu2024mamba_ner}: Applying Mamba for sequence labeling tasks like NER.
+    \item \textit{Sentiment Analysis} \cite{mamba_wikipedia, wang2024coupled}: Specific applications in analyzing sentiment polarity.
+    \item \textit{Clinical NLP} \cite{liang2024clinicalmamba, jiang2024mamba_radiology}: Processing clinical notes and radiology reports.
+    \item \textit{Dense Retrieval} \cite{qin2024mamba_retrieval}: Using Mamba for learning dense representations for information retrieval.
+    \item \textit{Document Understanding} \cite{li2024docmamba}: Pre-training models specifically for document-level tasks.
+\end{itemize}
+Mamba's linear complexity makes it particularly attractive for processing long documents or maintaining longer context windows in dialogue systems.
+
+\subsection{Mamba in Computer Vision (CV)}
+Adapting Mamba for vision tasks (often termed Vision Mamba or ViM) is a major research thrust. Applications include:
+\begin{itemize}
+    \item \textit{Image Classification} \cite{zhu2024vim, liu2024vim_blog, liu2024vim_survey, mamba_vision_survey_github}: Using Mamba backbones for image recognition.
+    \item \textit{Object Detection} \cite{wan2024fusionmamba, liu2024vim_survey, he2025smamba, duan2025dual_domain_mamba_3d, wang2024remotedet_mamba}: Applying Mamba for detecting objects in images and potentially video.
+    \item \textit{Semantic Segmentation} \cite{wan2024sigma, ma2024umamba, xie2024segmamba, ma2025mm_unet_mamba, liu2024vim_survey}: Using Mamba for pixel-level classification.
+    \item \textit{Video Understanding} \cite{li2024videomamba, liu2024videomambasuite, huang2025videomap}: Tasks like action recognition, video segmentation, and general video modeling.
+    \item \textit{Image Generation} \cite{zhu2024dimsum, ren2024maskmamba, huang2024scalable_autoregressive_mamba, huang2024scalable_autoregressive_mamba_arxiv}: Using Mamba for generative tasks, including diffusion models and autoregressive generation.
+    \item \textit{Image Restoration} \cite{liu2024vim_blog, liu2025matir, liu2025mair_locality, chen2025texture_aware_mamba}: Tasks like super-resolution, denoising, deblurring, and dehazing.
+    \item \textit{Pose Estimation} \cite{yu2024mamkpd, liu2024mambapose_mdpi, tang2024posemamba}: Estimating human or object keypoints.
+    \item \textit{Visual Tracking} \cite{tang2024mambaevt, liu2024vim_survey}: Tracking objects in video sequences.
+    \item \textit{Few-Shot Learning} \cite{zhu2024hybrid_mamba_fss, gao2024lowshot_vmamba, li2024manta_fss}: Applying Mamba in low-data regimes for classification or segmentation.
+    \item \textit{Remote Sensing} \cite{cai2024msfmamba, xiao2024satmamba, wu2024dcmamba, liu2024mfmamba_pmc, liu2024mfmamba_mdpi}: Analyzing satellite and aerial imagery for classification, change detection, etc.
+    \item \textit{Point Cloud Processing} \cite{yu2024point_cloud_mamba}: Applying Mamba principles to 3D point cloud segmentation.
+    \item \textit{Event-based Vision} \cite{he2025smamba, luo2024spikmamba}: Processing data from event cameras.
+\end{itemize}
+ViM variants often involve patching images and processing patch sequences, sometimes using bidirectional Mamba layers or specialized spatial mixing mechanisms \cite{zhu2024vim, liu2024vmrnn, guo2024hrvmamba}. Surveys like \cite{liu2024vim_survey, liu2024vim_survey_arxiv, makhach2024mamba_vision_survey, makhach2024mamba_vision_survey_arxiv, mamba_vision_survey_github} provide comprehensive overviews.
+
+\subsection{Mamba in Audio and Speech Processing}
+Mamba is being explored for various audio tasks, benefiting from its ability to model long temporal dependencies in waveforms or spectrograms.
+\begin{itemize}
+    \item \textit{Audio Classification} \cite{chen2025deft_mamba, shi2024audio_mamba, shi2024audio_mamba_arxiv}: General sound classification tasks.
+    \item \textit{Speech Recognition (ASR)} \cite{hwang2024speech_slytherin, hwang2024speech_slytherin_arxiv, stern2024speech_mamba, li2024mamba_streaming_asr, shi2024mamba_decoder_asr, li2024mamba_in_speech, li2024mamba_in_speech_arxiv, shi2024rethinking_mamba_speech, shi2024rethinking_mamba_speech_rg}: Transcribing spoken language to text, including streaming ASR.
+    \item \textit{Speech Synthesis (TTS)} \cite{hwang2024speech_slytherin, hwang2024speech_slytherin_pdf}: Generating human-like speech from text.
+    \item \textit{Audio Generation} \cite{gong2024audio_mamba_gen}: Synthesizing various types of audio signals.
+    \item \textit{Speech Enhancement / Separation} \cite{hwang2024speech_slytherin, chen2025mamba_seunet, kim2024mamba_speech_enhancement, chen2025deft_mamba}: Denoising speech or separating multiple speakers.
+    \item \textit{Speaker Recognition / Verification} \cite{chen2024mamba_diarization, zhang2024xlsr_mamba, chen2024masv}: Identifying or verifying speakers from voice.
+    \item \textit{Audio-Visual Learning} \cite{shi2025avs_mamba, shi2025avs_mamba_arxiv, huang2024mamba_tav_emotion}: Jointly processing audio and visual streams (e.g., for segmentation, emotion recognition).
+    \item \textit{Music Generation} \cite{zhu2024musicmamba}: Generating musical pieces.
+\end{itemize}
+Bidirectional Mamba variants \cite{shi2024audio_mamba, shi2024audio_mamba_powerdrill, shi2024audio_mamba_aimodels} are often employed to capture context from both past and future audio segments.
+
+\subsection{Mamba in Time Series Analysis}
+Given its sequential nature, Mamba is a natural fit for time series data.
+\begin{itemize}
+    \item \textit{Forecasting} \cite{liu2024tsmamba, wu2024timemachine, yi2024ismamba, liu2024mamba_foundation_tsf, zhu2025mamba_tsf_uncertainty, ma2024sequential_robust_mamba, zhang2024fmamba, zhang2024umambatsf, zhu2025hierarchical_mamba_stock}: Predicting future values of time series.
+    \item \textit{Anomaly Detection} \cite{ma2025maat, zhang2025adaptive}: Identifying unusual patterns or outliers in time series data.
+    \item \textit{Classification} \cite{liu2024mamba_foundation_tsf, zhou2024contrast_sim_mamba}: Assigning labels to time series segments or entire series.
+    \item \textit{Imputation} \cite{li2024diffimp, chen2024timba}: Filling in missing values in time series.
+    \item \textit{Event Prediction} \cite{ma2025maat}: Forecasting the occurrence of specific events based on time series patterns.
+    \item \textit{Spatio-Temporal Forecasting} \cite{liu2024vmrnn, zhu2025hierarchical_mamba_stock}: Predicting data that varies over both space and time.
+    \item \textit{Long-Term Forecasting} \cite{wu2024timemachine, zhang2024umambatsf}: Focusing on predictions far into the future.
+    \item \textit{Multivariate Time Series Analysis} \cite{zhang2024fmamba, zhou2024contrast_sim_mamba}: Modeling multiple interacting time series simultaneously.
+    \item \textit{Time Series Analysis Reviews} \cite{liu2024mamba_foundation_tsf, wu2024tsf_survey}: Surveys discussing Mamba's role in the broader context of time series models.
+\end{itemize}
+Mamba's ability to capture long-range dependencies efficiently is particularly advantageous for long time series.
+
+\subsection{Mamba in Bioinformatics and Cheminformatics}
+Mamba's proficiency with long sequences makes it highly suitable for biological sequence data.
+\begin{itemize}
+    \item \textit{Genomics (DNA/RNA Modeling)} \cite{sarwana2025ssm_rnaseq, guo2025hybridna, yang2024caduceus, yang2024caduceus_arxiv, zhang2024biomamba_genomics, chen2024barcodemamba}: Analyzing DNA sequences, modeling gene expression (e.g., predicting RNA-Seq coverage).
+    \item \textit{Proteomics (Protein Modeling)} \cite{madan2024protmamba, lanchantin2024ptm_aware_plm, zhang2024biological_mamba_func, zhang2024biological_mamba_func_arxiv1, zhang2024biological_mamba_func_arxiv2}: Predicting protein structure, function, or modeling protein sequences.
+    \item \textit{Drug Discovery / Cheminformatics} \cite{mamba_survey_promptlayer, zhang2024smiles_mamba}: Predicting molecular properties (e.g., ADMET) from chemical representations like SMILES.
+    \item \textit{Biological Sequence Analysis} \cite{guo2024bio2token, chen2024sc_mamba2}: General analysis of diverse biological sequences.
+    \item \textit{Single-Cell Analysis} \cite{chen2024sc_mamba2, yao2025scmamba, yao2025scmamba_arxiv}: Modeling long transcripts or analyzing gene expression patterns at the single-cell level.
+    \item \textit{Medical Diagnosis (Genomics-based)} \cite{zhang2024biomamba_genomics}: Using genomic data analyzed by Mamba for disease diagnosis.
+    \item \textit{Bioinformatics Reviews} \cite{zhang2024biomamba_genomics}: Surveys summarizing Mamba's applications in biology.
+    \item \textit{Biosignal Processing} \cite{kashyap2025biomamba_signal}: Classifying physiological signals like EEG, ECG.
+    \item \textit{Computational Pathology} \cite{hou2024mambamil}: Analyzing whole-slide images using Mamba in multiple instance learning frameworks.
+\end{itemize}
+Models like Caduceus \cite{yang2024caduceus} demonstrate specialized Mamba adaptations for long genomic sequences.
+
+\subsection{Mamba in Robotics}
+Mamba is being applied to model sequential decision-making and sensorimotor control.
+\begin{itemize}
+    \item \textit{Imitation Learning / Motion Encoding} \cite{rukavina2024mamba_motion_encoder}: Learning policies or encoding motion from demonstrations.
+    \item \textit{Vision-Language-Action (VLA) Models} \cite{qiao2024vl_mamba_site, qiao2024vl_mamba, lian2024robomamba}: Building models that understand multi-modal instructions and execute actions.
+    \item \textit{General Robotic Applications} \cite{mamba_survey_promptlayer}: Broader exploration of Mamba for control, planning, or perception in robotics.
+\end{itemize}
+
+\subsection{Mamba in Medical Image Processing}
+Beyond general computer vision, Mamba is specifically investigated for medical imaging challenges.
+\begin{itemize}
+    \item \textit{Medical Image Classification} \cite{ma2024medmamba, ma2024medmamba_arxiv1, ma2024medmamba_arxiv2, qiao2025xfmamba, qiao2025xfmamba_rg}: Diagnosing diseases from medical scans.
+    \item \textit{Medical Image Segmentation} \cite{ma2024umamba, xie2024segmamba, ma2025mm_unet_mamba, ruan2024medmamba_survey, ruan2024medmamba_survey_arxiv}: Segmenting organs, tumors, or lesions.
+    \item \textit{Medical Image Restoration} \cite{ruan2024medmamba_survey}: Enhancing quality or reconstructing medical images.
+    \item \textit{Medical Image Generation} \cite{ruan2024medmamba_survey}: Synthesizing medical images.
+    \item \textit{Medical Image Analysis Surveys} \cite{ruan2024medmamba_survey, ruan2024medmamba_survey_arxiv, ruan2024medmamba_survey_aimodels}: Overviews of Mamba's role in this field.
+    \item \textit{Survival Prediction} \cite{gao2024survmamba, li2025m4survive}: Predicting patient survival outcomes using multi-modal medical data.
+\end{itemize}
+Models like U-Mamba \cite{ma2024umamba} and SegMamba \cite{xie2024segmamba} adapt Mamba within U-Net like architectures for segmentation.
+
+\subsection{Mamba in Multi-Modal Learning}
+While data fusion is inherently multi-modal, this category highlights work focusing on general multi-modal representation learning using Mamba.
+\begin{itemize}
+    \item \textit{Vision-Language Models (VLMs)} \cite{qiao2024vl_mamba_site, qiao2024vl_mamba, pmlr-v262-qiao24a, shi2025matvlm, zhang2025omnimamba, li2024cobra}: Integrating vision and language understanding.
+    \item \textit{Audio-Visual Learning} \cite{shi2025avs_mamba, huang2024mamba_tav_emotion}: Jointly processing audio and visual streams.
+    \item \textit{Text-Image Fusion/Alignment} \cite{zhou2024remamber, qiao2024vl_mamba}: Specific focus on combining text and image modalities.
+    \item \textit{General Multi-Modal Fusion/Modeling} \cite{wan2024fusionmamba, wang2024coupled, he2025mixture_of_mamba, he2025mixture_of_mamba_arxiv, li2024mambadfuse}: Developing generic Mamba-based frameworks for fusing diverse modalities.
+    \item \textit{Text-to-Motion Generation} \cite{heo2025histf_mamba, wang2025joint_level_mamba}: Generating human motion sequences from text descriptions.
+\end{itemize}
+
+\subsection{Other Applications}
+Mamba's potential is also being explored in less conventional domains for sequence models.
+\begin{itemize}
+    \item \textit{Graph Learning} \cite{behrouz2024stg_mamba, wang2024spot_mamba, liu2025gladmamba, zhou2024contrast_sim_mamba, deng2024graph_mamba_survey, deng2024graph_mamba_survey_arxiv}: Adapting Mamba or SSM principles for processing graph-structured data, often by serializing node neighborhoods or paths.
+\end{itemize}
+
+This broad survey underscores Mamba's rapid adoption and adaptation across AI. Its core strengths—linear complexity, selective sequence modeling, and hardware-aware efficiency—make it a compelling alternative or complement to established architectures like Transformers and CNNs in a vast array of applications, including the diverse field of data fusion.
+
+% Example Table (Translate Table 1 from original text)
+\begin{table*}[!t]
+\centering
+\caption{Comparison of Selected Mamba-based Models for Multi-Modal Image Fusion}
+\label{tab:mamba_image_fusion_comparison}
+\renewcommand{\arraystretch}{1.3} % Increase row spacing
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Model Name & Application Scenario & Datasets & Architecture Overview & Key Innovation \\
+\midrule
+DiMSUM \cite{zhu2024dimsum} & Image Generation & ImageNet & Mamba + Wavelet Transform + Cross Attention & Combines spatial \& frequency info, enhances local structure awareness. \\
+Fusion-Mamba \cite{wan2024fusionmamba} & Cross-modality Obj. Detect. & M$^3$FD, FLIR-Aligned & Dual-stream Mamba + Fusion-Mamba block & Maps cross-modal features to latent state space for interaction. \\
+Sigma \cite{wan2024sigma} & Multi-modal Semantic Seg. & RGB-T, RGB-D & Siamese Mamba Enc. + Mamba Fusion + Channel-aware Dec. & Uses siamese structure \& Mamba fusion to select key info. \\
+MambaSOD \cite{wang2024mambasod} & RGB-D Salient Obj. Detect. & NJU2K, NLPR, etc. & Dual-stream Mamba Backb. + Cross-modal Fusion Mamba & Leverages dual Mamba backbone \& fusion mod. for complementary info. \\
+ReMamber \cite{zhou2024remamber} & Referring Image Seg. (RIS) & RefCOCO, RefCOCO+, etc. & Mamba + Multi-modal Mamba Twister Block & Explicitly models image-text interaction via channel/spatial twisting. \\
+COMO \cite{zhang2024como} & Multi-modal Obj. Detect. & M$^3$FD, FLIR-Aligned & Cross-Mamba Interaction + Offset-Guided Fusion & Uses cross-Mamba to handle inter-modality misalignment efficiently. \\
+MambaReID \cite{yang2024mambareid} & Multi-modal Obj. ReID & RGBNT201, RGBNT100, etc. & VMamba stages (TSV, DM, CVF) & Exploits VMamba variants for robust multi-modal feature extraction. \\
+MSFMamba \cite{cai2024msfmamba} & Multi-source RS Image Class. & Berlin, Augsburg, etc. & MSpa/Spe/Fus-Mamba modules & Dedicated Mamba modules for spatial, spectral, cross-modal RS data. \\
+Tmamba \cite{zhu2024tmamba} & Multi-modal Image Fusion & Infrared-Visible, Medical & Linear Transformer + Mamba + T-M Interaction + Cross-Attn & Combines Transformer's global view with Mamba's efficiency. \\
+FusionMamba \cite{liu2024fusionmamba} & Multi-modal Image Fusion & Infrared-Visible, Medical & Dynamic Feat. Enh. + Cross-modal Fusion Mamba & Dynamically enhances features, explores inter-modal correlations. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\section{Conclusion and Future Prospects}
+\label{sec:conclusion}
+This paper has presented a comprehensive review of the research progress concerning Mamba models within the domain of data fusion. Our analysis reveals that Mamba, characterized by its computational efficiency (linear complexity), potent long-range dependency modeling capabilities, and flexible architecture incorporating selective state spaces, demonstrates significant potential across various data fusion tasks. Particularly in multi-modal image fusion, researchers have actively explored diverse Mamba-based network structures and fusion strategies, achieving competitive results on several benchmarks. Nevertheless, the application of Mamba in data fusion is still in its developmental stages, with numerous avenues ripe for deeper exploration.
+
+The short-term research directions proposed herein—applying Mamba to specific fusion tasks like IR-VIS image fusion, investigating the impact of selection mechanism variants, and tackling asynchronous data fusion—offer tangible paths for advancing the field rapidly. Furthermore, the conceptualized data fusion operators based on Mamba2 and FreqFusion, namely FM2-Fusion and FF-M2S, aim to synergize the advanced sequence modeling of Mamba2 with the frequency-domain insights of FreqFusion, potentially yielding novel and effective fusion techniques.
+
+Our extensive literature survey, encompassing Mamba's architectural improvements and its applications across NLP, CV, audio processing, time series analysis, bioinformatics, robotics, and medical imaging (categorized into 10 major areas and numerous sub-directions), highlights the architecture's remarkable versatility and widespread adoption. This broad impact underscores Mamba's position as a powerful emerging tool in the deep learning landscape.
+
+Looking ahead, research on Mamba for data fusion is poised for continued growth and diversification. We anticipate further advancements through:
+\begin{itemize}
+    \item \textbf{Architectural Refinements:} Development of more sophisticated Mamba variants specifically tailored for cross-modal interaction and fusion, potentially incorporating hierarchical structures or adaptive fusion gates.
+    \item \textbf{Theoretical Understanding:} Deeper theoretical analysis of how Mamba's selective mechanism facilitates information fusion and handles modality-specific characteristics.
+    \item \textbf{Handling Heterogeneity and Asynchrony:} More robust methods leveraging Mamba to address practical challenges like missing data, varying sampling rates, and temporal misalignment in real-world fusion scenarios.
+    \item \textbf{New Applications:} Exploration of Mamba for data fusion in emerging areas like federated learning (fusing models or data from distributed sources), reinforcement learning (fusing state and action information), and scientific discovery (fusing simulation data with experimental results).
+    \item \textbf{Efficiency and Deployment:} Continued efforts to optimize Mamba-based fusion models for resource-constrained environments and real-time applications.
+\end{itemize}
+In conclusion, Mamba models represent a highly promising direction for addressing complex data fusion challenges. Their unique combination of efficiency and expressive power positions them as a key enabling technology for future intelligent systems that rely on integrating information from multiple sources. Continued research and development in this area are expected to unlock new capabilities and drive progress across diverse scientific and industrial domains.
+
+
+% if have a single appendix:
+%\appendix[Proof of the Zonklar Equations]
+% or
+%\appendix  % for no appendix heading
+% do not use \section anymore after \appendix, only \section*
+% is possibly needed
+
+% use appendices with more than one appendix
+% then use \section to start each appendix
+% you must declare a \section before using any
+% \subsection or using \label (\appendices by itself
+% starts a section numbered zero.)
+%
+
+
+% \appendices
+% \section{Proof of the First Zonklar Equation}
+% Appendix one text goes here.
+
+% you can choose not to have a title for an appendix
+% if you want by leaving the argument blank
+% \section{}
+% Appendix two text goes here.
+
+
+% use section* for acknowledgment
+\section*{Acknowledgment}
+The authors would like to thank... (Optional acknowledgment section)
+
+
+% Can use something like this to put references on a page
+% by themselves when using endfloat and the captionsoff option.
+\ifCLASSOPTIONcaptionsoff
+  \newpage
+\fi
+
+
+% trigger a \newpage just before the given reference
+% number - used to balance the columns on the last page
+% adjust value as needed - may need to be readjusted if
+% the document is modified later
+%\IEEEtriggeratref{8}
+% The "triggered" command can be changed if desired:
+%\IEEEtriggercmd{\enlargethispage{-5in}}
+
+% references section
+
+% can use a bibliography generated by BibTeX as a .bbl file
+% BibTeX documentation can be easily obtained at:
+% http://mirror.ctan.org/biblio/bibtex/contrib/doc/
+% The IEEEtran BibTeX style support page is at:
+% http://www.michaelshell.org/tex/ieeetran/bibtex/
+\bibliographystyle{IEEEtran}
+% argument is your BibTeX string definitions and bibliography database(s)
+\bibliography{references} % Assumes references.bib contains the bibliography
+%
+% <OR> manually copy in the resultant .bbl file
+% Set second argument of \begin to the number of references
+% (used to reserve space for the reference number labels box)
+% \begin{thebibliography}{1}
+%
+% \bibitem{IEEEhowto:kopka}
+% H.~Kopka and P.~W. Daly, \emph{A Guide to \LaTeX}, 3rd~ed.\hskip 1em plus
+%   0.5em minus 0.4em\relax Harlow, England: Addison-Wesley, 1999.
+%
+% \end{thebibliography}
+
+% biography section
+%
+% If you have an EPS/PDF photo (graphicx package needed) extra braces are
+% needed around the contents of the optional argument to biography to prevent
+% the LaTeX parser from getting confused when it sees the complicated
+% \includegraphics command within an optional argument. (You could create
+% your own custom macro containing the \includegraphics command to make things
+% simpler here.)
+%\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{mshell}}]{Michael Shell}
+% or if you just want to reserve a space for a photo:
+
+% \begin{IEEEbiography}{Author One}
+% Biography text here.
+% \end{IEEEbiography}
+
+% if you will not have a photo at all:
+% \begin{IEEEbiographynophoto}{Author Two}
+% Biography text here.
+% \end{IEEEbiographynophoto}
+
+% insert where needed to balance the two columns on the last page with
+% biographies
+%\newpage
+
+% \begin{IEEEbiographynophoto}{Author Three}
+% Biography text here.
+% \end{IEEEbiographynophoto}
+
+% You can push biographies down or up by placing
+% a \vfill before or after them. The appropriate
+% use of \vfill depends on what kind of text is
+% on the last page and whether or not the columns
+% are being equalized.
+
+%\vfill
+
+% Can be used to pull up biographies so that the bottom of the last one
+% is flush with the other column.
+%\enlargethispage{-5in}
+
+
+% that's all folks
+\end{document}

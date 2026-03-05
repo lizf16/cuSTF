@@ -1,0 +1,14 @@
+display_name: FSDAF (Placeholder)
+versions: [] # No implementations registered yet
+inputs:
+  required:
+    F_t1: Path to Fine resolution image at time 1.
+    C_t1: Path to Coarse resolution image at time 1.
+    C_tp: Path to Coarse resolution image at prediction time.
+  optional:
+    mask_t1: Path to mask for time 1.
+    mask_tp: Path to mask for prediction time.
+    target: Path to Fine resolution truth image at prediction time.
+parameters:
+  similar_win_size: { type: int, default: 51, min: 3, step: 2, description: Similarity Window Size }
+  similar_num: { type: int, default: 20, min: 1, description: Number of Similar Pixels (k) }
